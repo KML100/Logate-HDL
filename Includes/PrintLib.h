@@ -12,9 +12,8 @@
 #define PRINTLIB_H
 
 #include <stdio.h>
-#include <stdbool.h>
 
-#include "../Libs/SyntaxLib.h"
+#include "SyntaxLib.h"
 
 Static Inline Function(void) PrintInt Open int x Then printf("%d", x); End
 Static Inline Function(void) PrintFloat Open float x Then printf("%f", x); End

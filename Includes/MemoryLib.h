@@ -2,52 +2,20 @@
 //--// DESCRIPTION //--
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-// NAME: SyntaxLib (Header)
+// NAME: MemoryLib (Header)
 
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //--// CODE //--
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#ifndef SYNTAXLIB_H
-#define SYNTAXLIB_H
+#ifndef MEMORYL_LIB
+#define MEMORYL_LIB
 
-#define Function(ReturnType) ReturnType
-#define Open (
+#include <stdlib.h>
 
-#define While while (
-#define Repeat do {
-#define Until } while (!(
-
-#define For for (
-
-#define If if (
-#define Elif } else if (
-#define Else } else {
-
-#define Not !
-#define And &&
-#define Or ||
-
-#define BNot ~
-#define BAnd &
-#define BOr |
-
-#define Then ){
-#define End };
-#define Stop ));
-#define Close );
-#define To ;
-#define Is }
-
-#define Return return
-#define Const const
-#define Static static
-#define Inline inline
-#define Restrict restrict
-
-#define Struct struct{
-#define Union union{
-#define Enums enum{
-#define Define typedef
+#define AllocateMemory(ByteSize) malloc((ByteSize))
+#define ReallocateMemory(MemoryPtr, ByteSize) realloc((MemoryPtr), (ByteSize))
+#define FreeMemory(MemoryPtr) do { free((MemoryPtr)); (MemoryPtr) = NULL; } while (0)
+#define CopyMemory(SourcePtr, TargetPtr, ByteCount) memcpy((TargetPtr), (SourcePtr), (ByteCount));
 
 #endif
