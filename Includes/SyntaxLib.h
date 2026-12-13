@@ -39,13 +39,16 @@
 #define Stop ));
 #define Close );
 #define To ;
-#define Is }
+#define Set ;
+#define Is } // Backwards Comp
+#define As }
 
 #define Return return
 #define Const const
 #define Static static
 #define Inline inline
 #define Restrict restrict
+#define Continue continue;
 
 #define Struct struct{
 #define Union union{

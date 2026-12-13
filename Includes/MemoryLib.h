@@ -13,9 +13,9 @@
 
 #include <stdlib.h>
 
-#define AllocateMemory(ByteSize) malloc((ByteSize))
-#define ReallocateMemory(MemoryPtr, ByteSize) realloc((MemoryPtr), (ByteSize))
-#define FreeMemory(MemoryPtr) do { free((MemoryPtr)); (MemoryPtr) = NULL; } while (0)
+#define AllocateMemory(ByteSize) malloc((ByteSize));
+#define ReallocateMemory(MemoryPtr, ByteSize) realloc((MemoryPtr), (ByteSize));
+#define FreeMemory(MemoryPtr) do { free((MemoryPtr)); (MemoryPtr) = NULL; } while (0);
 #define CopyMemory(SourcePtr, TargetPtr, ByteCount) memcpy((TargetPtr), (SourcePtr), (ByteCount));
 
 #endif
