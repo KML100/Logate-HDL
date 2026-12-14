@@ -13,9 +13,14 @@
 
 #include <stdlib.h>
 
-#define AllocateMemory(ByteSize) malloc((ByteSize));
+#define AllocateMemory(Name, ByteSize) void*(Name) = malloc((ByteSize)); if ((Name) == NULL){ Return NULL; };
+#define ChunkAllocateMemory(Count, ByteSize) calloc((Count), (ByteSize));
 #define ReallocateMemory(MemoryPtr, ByteSize) realloc((MemoryPtr), (ByteSize));
-#define FreeMemory(MemoryPtr) do { free((MemoryPtr)); (MemoryPtr) = NULL; } while (0);
+#define FreeMemory(MemoryPtr) if (MemoryPtr != NULL) {free((MemoryPtr)); (MemoryPtr) = NULL;}
+
 #define CopyMemory(SourcePtr, TargetPtr, ByteCount) memcpy((TargetPtr), (SourcePtr), (ByteCount));
+#define SetMemory(Destination, Value, ByteSize) memset((Destination), (Value), (ByteSize));
+
+#define Indirection(Type, Name, ToPtr) Type(Name) = malloc(sizeof(void*)); if ((Name) == NULL){ FreeMemory(ToPtr); Return NULL; }; *(Name) = (ToPtr);
 
 #endif

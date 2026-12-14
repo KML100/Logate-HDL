@@ -9,7 +9,6 @@
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 #include <stdio.h>
-#include <string.h>
 
 #include "../Includes/SyntaxLib.h"
 #include "../Includes/MemoryLib.h"
@@ -26,32 +25,61 @@ As ArrayInstance Set
 Const size_t SCALING_FACTOR = 2;
 Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
 
+#define GetContentPtr(AllocationPtr) (void*)((char*)(AllocationPtr) + ARRAY_INSTANCE_SIZE)
+
 Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize Then
 
     size_t FullAllocationSize = ARRAY_INSTANCE_SIZE + ArrayInitializaionSize;
-    void* AllocationPtr = AllocateMemory(FullAllocationSize);
-    If AllocationPtr == NULL Then Return NULL; End
+    AllocateMemory(AllocationPtr, FullAllocationSize);
+    SetMemory(AllocationPtr, 0, FullAllocationSize)
 
     ArrayInstance* NewArrayInstancePtr = (ArrayInstance*)(AllocationPtr);
-    NewArrayInstancePtr->Content = (void*)((char*)(AllocationPtr) + ARRAY_INSTANCE_SIZE);
+    NewArrayInstancePtr->Content = GetContentPtr(AllocationPtr);
     NewArrayInstancePtr->IndexSize = ArrayIndexSize;
     NewArrayInstancePtr->CurrentSize = 0;
-    NewArrayInstancePtr->AllocatedSize = 0;
+    NewArrayInstancePtr->AllocatedSize = ArrayInitializaionSize;
 
-    //Return (void*)NewArrayInstancePtr; // needs to return a void**
+    Indirection(void**, ArrayHandle, AllocationPtr)
+
+    Return ArrayHandle; 
 End
 
-Function(void*) Index Open Const void** Restrict ArrayPtr, Const size_t Index Then
-
+Function(void*) IndexArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+ 
+    void* ArrayPtr = *ArrayHandle;
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)ArrayPtr;
 
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
     If IndexOffset > ArrayInstancePtr->AllocatedSize Then
 
         size_t NewArraySize = IndexOffset * SCALING_FACTOR;
-        void* NewAllocation = ReallocateMemory(ArrayPtr, NewArraySize)
-        //ArrayPtr* = NewAllocation; // smth wrong with this
+        AllocateMemory(NewAllocationPtr, NewArraySize + ARRAY_INSTANCE_SIZE)
+
+        void* ZeroFromPtr = (void*)((char*)(NewAllocationPtr) + ARRAY_INSTANCE_SIZE + ArrayInstancePtr->AllocatedSize);
+        SetMemory(ZeroFromPtr, 0, NewArraySize - ArrayInstancePtr->AllocatedSize)
+
+        ArrayInstancePtr->Content = GetContentPtr(NewAllocationPtr);
+        ArrayInstancePtr->AllocatedSize = NewArraySize;
+
+        CopyMemory(ArrayPtr, NewAllocationPtr, NewArraySize + ARRAY_INSTANCE_SIZE)
+        FreeMemory(ArrayPtr)
+
+        ArrayPtr = NewAllocationPtr;
+        ArrayInstancePtr = (ArrayInstance*)ArrayPtr;
+        *ArrayHandle = NewAllocationPtr;
     End
 
-     
+    If IndexOffset > ArrayInstancePtr->CurrentSize Then
+        ArrayInstancePtr->CurrentSize = IndexOffset;
+    End
+
+    Return (void*)((char*)ArrayInstancePtr->Content + IndexOffset); 
+End
+
+Function(void) ClearArray Open void** Restrict ArrayHandle Then
+
+    FreeMemory(*ArrayHandle)
+    FreeMemory(ArrayHandle)
+
+    Return;
 End
