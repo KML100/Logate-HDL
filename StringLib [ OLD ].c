@@ -40,7 +40,7 @@ struct String* CreateString(const char* restrict StringC){
 
     struct String* NewStringPtr = AllocateMemory(STRING_STRUCT_SIZE);
     if (NewStringPtr == NULL){return NULL;};
-
+    
     size_t StringLengthC = 0;
     bool IsStringNULL = StringC == NULL;
     if (!IsStringNULL){StringLengthC = GetStringLengthC(StringC);};

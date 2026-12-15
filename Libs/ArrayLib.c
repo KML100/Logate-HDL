@@ -16,7 +16,7 @@
 
 Define Struct
     void* Content;
-
+    bool Unsorted;
     size_t IndexSize;
     size_t CurrentSize;
     size_t AllocatedSize;
@@ -24,18 +24,30 @@ As ArrayInstance Set
 
 Const size_t SCALING_FACTOR = 2;
 Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
-Const int ZERO_INDEX = 0
+Const size_t ZERO_INDEX = 0;
 
-#define GetContentPtr(AllocationPtr) (void*)((char*)(AllocationPtr) + ARRAY_INSTANCE_SIZE)
+#define GetContentPtr(ArrayInstancePtr) (void*)((char*)(ArrayInstancePtr) + ARRAY_INSTANCE_SIZE)
 
-Function(void) CheckForResize Open Const void** Restrict ArrayHandle, Const size_t Index Then
-    If IndexOffset < ArrayInstancePtr->AllocatedSize Then Return; End
+Function(bool) CheckForResize Open Const void** Restrict ArrayHandle, Const size_t Index Then
 
-    
+    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
+    size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
 
+    If IndexOffset <= ArrayInstancePtr->AllocatedSize Then Return true; End
+
+    size_t NewArraySize = IndexOffset * SCALING_FACTOR;
+    ArrayInstancePtr = (ArrayInstance*)ReallocateMemory(ArrayInstancePtr, NewArraySize + ARRAY_INSTANCE_SIZE)
+    If ArrayInstancePtr == NULL Then Return false; End
+
+    ArrayInstancePtr->AllocatedSize = NewArraySize;
+    ArrayInstancePtr->Content = GetContentPtr(ArrayInstancePtr);
+
+    *ArrayHandle = ArrayInstancePtr;
+
+    Return true;
 End
 
-Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize Then
+Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize, bool Unsorted Then
 
     size_t FullAllocationSize = ARRAY_INSTANCE_SIZE + ArrayInitializaionSize;
     AllocateMemory(AllocationPtr, FullAllocationSize);
@@ -44,6 +56,7 @@ Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t
     ArrayInstance* NewArrayInstancePtr = (ArrayInstance*)(AllocationPtr);
     NewArrayInstancePtr->Content = GetContentPtr(AllocationPtr);
     NewArrayInstancePtr->IndexSize = ArrayIndexSize;
+    NewArrayInstancePtr->Unsorted = Unsorted;
     NewArrayInstancePtr->CurrentSize = 0;
     NewArrayInstancePtr->AllocatedSize = ArrayInitializaionSize;
 
@@ -52,51 +65,64 @@ Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t
     Return ArrayHandle; 
 End
 
-Function(void*) ReadArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+Function(void*) ReadInArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
 
+    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
+    size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
     If IndexOffset > ArrayInstancePtr->CurrentSize Then Return (void*)(&ZERO_INDEX); End
 
-    CheckForResize(ArrayHandle, Index)
+    If Not CheckForResize(ArrayHandle, Index) Then Return NULL; End
+
+    ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
+
+    Return (void*)((char*)(ArrayInstancePtr->Content) + IndexOffset);
+End
+
+Function(void) WriteInArray Open Const void** Restrict ArrayHandle, Const size_t Index, Const void* Value Then
+
+    If Not CheckForResize(ArrayHandle, Index) Then Return; End
+
+    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
+    size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
+
+    CopyMemory(Value, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->IndexSize)
+
+    Return;
+End
+
+Inline Function(void) AppendInArray Open Const void** Restrict ArrayHandle, Const void* Value Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
 
+    WriteInArray(ArrayHandle, ArrayInstancePtr->CurrentSize + ArrayInstancePtr->IndexSize, Value);
 
-    // Return ;
+    Return;
 End
 
-Function(void*) IndexArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+Function(void) RemoveInArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
 
-    void* ArrayPtr = *ArrayHandle;
-    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)ArrayPtr;
-
+    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
-    If IndexOffset > ArrayInstancePtr->AllocatedSize Then
 
-        size_t NewArraySize = IndexOffset * SCALING_FACTOR;
-        AllocateMemory(NewAllocationPtr, NewArraySize + ARRAY_INSTANCE_SIZE)
+    If ArrayInstancePtr->CurrentSize < IndexOffset Then Return; End
+    
+    If IndexOffset == 0 And ArrayInstancePtr->CurrentSize == ArrayInstancePtr->IndexSize Then ArrayInstancePtr->CurrentSize = 0; Return; End 
 
-        void* ZeroFromPtr = (void*)((char*)(NewAllocationPtr) + ARRAY_INSTANCE_SIZE + ArrayInstancePtr->AllocatedSize);
-        SetMemory(ZeroFromPtr, 0, NewArraySize - ArrayInstancePtr->AllocatedSize)
+    If ArrayInstancePtr->Unsorted Then
 
-        ArrayInstancePtr->Content = GetContentPtr(NewAllocationPtr);
-        ArrayInstancePtr->AllocatedSize = NewArraySize;
+        CopyMemory((char*)ArrayInstancePtr->Content + ArrayInstancePtr->CurrentSize, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->IndexSize)
+        ArrayInstancePtr->CurrentSize -= ArrayInstancePtr->IndexSize;
 
-        CopyMemory(ArrayPtr, NewAllocationPtr, NewArraySize + ARRAY_INSTANCE_SIZE)
-        FreeMemory(ArrayPtr)
-
-        ArrayPtr = NewAllocationPtr;
-        ArrayInstancePtr = (ArrayInstance*)ArrayPtr;
-        *ArrayHandle = NewAllocationPtr;
+        Return;
     End
 
-    If IndexOffset > ArrayInstancePtr->CurrentSize Then
-        ArrayInstancePtr->CurrentSize = IndexOffset;
-    End
+    MoveMemory((char*)ArrayInstancePtr->Content + IndexOffset + ArrayInstancePtr->IndexSize, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->CurrentSize - IndexOffset - ArrayInstancePtr->IndexSize)
+    ArrayInstancePtr->CurrentSize -= ArrayInstancePtr->IndexSize;
 
-    Return (void*)((char*)ArrayInstancePtr->Content + IndexOffset); 
+    Return;
 End
 
-Function(void) ClearArray Open void** Restrict ArrayHandle Then
+Inline Function(void) ClearArray Open void** Restrict ArrayHandle Then
 
     FreeMemory(*ArrayHandle)
     FreeMemory(ArrayHandle)
