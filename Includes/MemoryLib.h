@@ -12,6 +12,7 @@
 #define MEMORYL_LIB
 
 #include <stdlib.h>
+#include <string.h>
 
 #define AllocateMemory(Name, ByteSize) void*(Name) = malloc((ByteSize)); if ((Name) == NULL){ Return NULL; };
 #define ChunkAllocateMemory(Count, ByteSize) calloc((Count), (ByteSize));

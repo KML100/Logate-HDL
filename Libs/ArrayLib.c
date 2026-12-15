@@ -33,8 +33,9 @@ Function(bool) CheckForResize Open Const void** Restrict ArrayHandle, Const size
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
 
-    If IndexOffset <= ArrayInstancePtr->AllocatedSize Then Return true; End
-
+    If IndexOffset + ArrayInstancePtr->IndexSize <= ArrayInstancePtr->AllocatedSize Then Return true; End
+    If IndexOffset == 0 Then IndexOffset = ArrayInstancePtr->IndexSize; End
+    
     size_t NewArraySize = IndexOffset * SCALING_FACTOR;
     ArrayInstancePtr = (ArrayInstance*)ReallocateMemory(ArrayInstancePtr, NewArraySize + ARRAY_INSTANCE_SIZE)
     If ArrayInstancePtr == NULL Then Return false; End
@@ -69,9 +70,7 @@ Function(void*) ReadInArray Open Const void** Restrict ArrayHandle, Const size_t
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
-    If IndexOffset > ArrayInstancePtr->CurrentSize Then Return (void*)(&ZERO_INDEX); End
-
-    If Not CheckForResize(ArrayHandle, Index) Then Return NULL; End
+    If IndexOffset >= ArrayInstancePtr->CurrentSize Then Return (void*)(&ZERO_INDEX); End
 
     ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
 
@@ -87,6 +86,10 @@ Function(void) WriteInArray Open Const void** Restrict ArrayHandle, Const size_t
 
     CopyMemory(Value, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->IndexSize)
 
+    If IndexOffset < ArrayInstancePtr->CurrentSize Then Return; End
+
+    ArrayInstancePtr->CurrentSize = IndexOffset;
+
     Return;
 End
 
@@ -94,7 +97,7 @@ Inline Function(void) AppendInArray Open Const void** Restrict ArrayHandle, Cons
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
 
-    WriteInArray(ArrayHandle, ArrayInstancePtr->CurrentSize + ArrayInstancePtr->IndexSize, Value);
+    WriteInArray(ArrayHandle, ArrayInstancePtr->CurrentSize / ArrayInstancePtr->IndexSize, Value);
 
     Return;
 End
@@ -110,7 +113,7 @@ Function(void) RemoveInArray Open Const void** Restrict ArrayHandle, Const size_
 
     If ArrayInstancePtr->Unsorted Then
 
-        CopyMemory((char*)ArrayInstancePtr->Content + ArrayInstancePtr->CurrentSize, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->IndexSize)
+        CopyMemory((char*)ArrayInstancePtr->Content + ArrayInstancePtr->CurrentSize - ArrayInstancePtr->IndexSize, (char*)ArrayInstancePtr->Content + IndexOffset, ArrayInstancePtr->IndexSize)
         ArrayInstancePtr->CurrentSize -= ArrayInstancePtr->IndexSize;
 
         Return;

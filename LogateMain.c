@@ -12,8 +12,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-#include "Libs/SyntaxLib.h"
-#include "Libs/PrintLib.h"
+#include "Includes/SyntaxLib.h"
+#include "Includes/PrintLib.h"
 
 Function(char*) ReadFile Open char* Filename Then
 
