@@ -24,8 +24,16 @@ As ArrayInstance Set
 
 Const size_t SCALING_FACTOR = 2;
 Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
+Const int ZERO_INDEX = 0
 
 #define GetContentPtr(AllocationPtr) (void*)((char*)(AllocationPtr) + ARRAY_INSTANCE_SIZE)
+
+Function(void) CheckForResize Open Const void** Restrict ArrayHandle, Const size_t Index Then
+    If IndexOffset < ArrayInstancePtr->AllocatedSize Then Return; End
+
+    
+
+End
 
 Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize Then
 
@@ -44,8 +52,20 @@ Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t
     Return ArrayHandle; 
 End
 
+Function(void*) ReadArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+
+    If IndexOffset > ArrayInstancePtr->CurrentSize Then Return (void*)(&ZERO_INDEX); End
+
+    CheckForResize(ArrayHandle, Index)
+
+    ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
+
+
+    // Return ;
+End
+
 Function(void*) IndexArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
- 
+
     void* ArrayPtr = *ArrayHandle;
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)ArrayPtr;
 
