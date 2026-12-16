@@ -24,16 +24,15 @@ Define Struct
     size_t AllocatedSize;
 As StringInstance Set
 
-Define String void**
+Define void** String;
 
-Const size_t SCALING_FACTOR = 2;
-Const size_t NULL_INITIALIZATION_SIZE = 10;
+Static Const size_t SCALING_FACTOR = 2;
+Static Const size_t NULL_INITIALIZATION_SIZE = 10;
+Static Const size_t STRING_INSTANCE_SIZE = sizeof(StringInstance);
 
-Const size_t STRING_INSTANCE_SIZE = sizeof(StringInstance);
+// Function(String) NewString Open Const char* Restrict StringC Then
 
-Function(String) NewString Open Const char* Restrict StringC Then
-
-End
+// End
 
 Function(void) FreeString Open String Restrict StringHandle Then
     FreeMemory(*StringHandle)
@@ -41,18 +40,18 @@ Function(void) FreeString Open String Restrict StringHandle Then
     Return;
 End
 
-Function(char*) NewStringC Open Const String Restrict StringHandle Then
+// Function(char*) NewStringC Open Const String Restrict StringHandle Then
 
-End
+// End
 
-Function(void) ClearString Open String Restrict StringHandle Then
+// Function(void) ClearString Open String Restrict StringHandle Then
 
-End
+// End
 
-Function(String) CloneString Open Const String Restrict StringHandle Then
+// Function(String) CloneString Open Const String Restrict StringHandle Then
 
-End
+// End
 
-Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
+// Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
 
-End
+// End

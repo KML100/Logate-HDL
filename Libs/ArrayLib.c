@@ -22,15 +22,15 @@ Define Struct
     size_t AllocatedSize;
 As ArrayInstance Set
 
-Define Array void**
+Define void** Array;
 
-Const size_t SCALING_FACTOR = 2;
-Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
-Const size_t ZERO_INDEX = 0;
+Static Const size_t SCALING_FACTOR = 2;
+Static Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
+Static Const size_t ZERO_INDEX = 0;
 
 #define GetContentPtr(ArrayInstancePtr) (void*)((char*)(ArrayInstancePtr) + ARRAY_INSTANCE_SIZE)
 
-Function(bool) CheckForResize Open Const void** Restrict ArrayHandle, Const size_t Index Then
+Function(bool) CheckForResize Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
