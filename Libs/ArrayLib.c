@@ -22,6 +22,8 @@ Define Struct
     size_t AllocatedSize;
 As ArrayInstance Set
 
+Define Array void**
+
 Const size_t SCALING_FACTOR = 2;
 Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
 Const size_t ZERO_INDEX = 0;
@@ -48,7 +50,7 @@ Function(bool) CheckForResize Open Const void** Restrict ArrayHandle, Const size
     Return true;
 End
 
-Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize, bool Unsorted Then
+Function(Array) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize, bool Unsorted Then
 
     size_t FullAllocationSize = ARRAY_INSTANCE_SIZE + ArrayInitializaionSize;
     AllocateMemory(AllocationPtr, FullAllocationSize);
@@ -66,7 +68,7 @@ Function(void**) NewArray Open Const size_t ArrayInitializaionSize, Const size_t
     Return ArrayHandle; 
 End
 
-Function(void*) ReadInArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+Function(void*) ReadInArray Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
@@ -77,7 +79,7 @@ Function(void*) ReadInArray Open Const void** Restrict ArrayHandle, Const size_t
     Return (void*)((char*)(ArrayInstancePtr->Content) + IndexOffset);
 End
 
-Function(void) WriteInArray Open Const void** Restrict ArrayHandle, Const size_t Index, Const void* Value Then
+Function(void) WriteInArray Open Const Array Restrict ArrayHandle, Const size_t Index, Const void* Value Then
 
     If Not CheckForResize(ArrayHandle, Index) Then Return; End
 
@@ -93,7 +95,7 @@ Function(void) WriteInArray Open Const void** Restrict ArrayHandle, Const size_t
     Return;
 End
 
-Inline Function(void) AppendInArray Open Const void** Restrict ArrayHandle, Const void* Value Then
+Inline Function(void) AppendInArray Open Const Array Restrict ArrayHandle, Const void* Value Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
 
@@ -102,7 +104,7 @@ Inline Function(void) AppendInArray Open Const void** Restrict ArrayHandle, Cons
     Return;
 End
 
-Function(void) RemoveInArray Open Const void** Restrict ArrayHandle, Const size_t Index Then
+Function(void) RemoveInArray Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
@@ -125,7 +127,7 @@ Function(void) RemoveInArray Open Const void** Restrict ArrayHandle, Const size_
     Return;
 End
 
-Inline Function(void) ClearArray Open void** Restrict ArrayHandle Then
+Inline Function(void) ClearArray Open Array Restrict ArrayHandle Then
 
     FreeMemory(*ArrayHandle)
     FreeMemory(ArrayHandle)

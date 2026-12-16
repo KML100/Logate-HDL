@@ -29,7 +29,7 @@ Const size_t NULL_INITIALIZATION_SIZE = 10;
 
 Const size_t STRING_INSTANCE_SIZE = sizeof(StringInstance);
 
-Function(StringInstance*) NewString Open Const char* Restrict StringC Then
+Function(StringInstance*) NewString Open Const char* Restrict StringC Then // SHOULD USE VOID** LIKE ARRAY LIB...
 
     bool StringIsNULL = StringC == NULL;
     size_t StringSizeC = NULL_INITIALIZATION_SIZE;
@@ -38,8 +38,7 @@ Function(StringInstance*) NewString Open Const char* Restrict StringC Then
     size_t StringAllocationSize = StringSizeC * SCALING_FACTOR;
     size_t FullAllocationSize = STRING_INSTANCE_SIZE + StringAllocationSize;
 
-    void* AllocationPtr = AllocateMemory(FullAllocationSize);
-    If AllocationPtr == NULL Then Return NULL; End
+    AllocateMemory(AllocationPtr, FullAllocationSize);
 
     StringInstance* NewStringInstancePtr = (StringInstance*)(AllocationPtr);
     char* NewContentPtr = ((char*)(AllocationPtr)) + STRING_INSTANCE_SIZE;
@@ -60,7 +59,6 @@ Function(StringInstance*) NewString Open Const char* Restrict StringC Then
 End
 
 Function(void) FreeString Open StringInstance* Restrict StringInstancePtr Then
-    If StringInstancePtr == NULL Then Return; End
     FreeMemory(StringInstancePtr)
     Return;
 End
@@ -69,8 +67,7 @@ Function(char*) NewStringC Open Const StringInstance* Restrict StringInstancePtr
     If StringInstancePtr == NULL Then Return NULL; End
     
     size_t StringSizeC = StringInstancePtr->CurrentSize + 1;
-    void* AllocationPtr = AllocateMemory(StringSizeC)
-    If AllocationPtr == NULL Then Return NULL; End
+    AllocateMemory(AllocationPtr, StringSizeC)
 
     char* NewStringC = (char*)(AllocationPtr);
     CopyMemory(StringInstancePtr->Content, NewStringC, StringInstancePtr->CurrentSize)
@@ -90,9 +87,8 @@ Function(StringInstance*) CloneString Open Const StringInstance* Restrict String
     If StringInstancePtr == NULL Then Return NULL; End
 
     size_t AllocationSize = STRING_INSTANCE_SIZE + StringInstancePtr->AllocatedSize;
-    void* AllocationPtr = AllocateMemory(AllocationSize);
-    If AllocationPtr == NULL Then Return NULL; End
-
+    AllocateMemory(AllocationPtr, AllocationSize);
+ 
     CopyMemory(StringInstancePtr, AllocationPtr, AllocationSize)
 
     Return;
