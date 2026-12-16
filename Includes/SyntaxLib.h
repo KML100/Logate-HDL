@@ -12,6 +12,8 @@
 #define SYNTAXLIB_H
 
 #include <stdbool.h> 
+#include <stdlib.h>
+#include <stdio.h>
 
 #define Function(ReturnType) ReturnType
 #define Open (

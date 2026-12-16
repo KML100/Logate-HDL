@@ -8,12 +8,10 @@
 //--// CODE //--
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-
 #include "Includes/SyntaxLib.h"
 #include "Includes/PrintLib.h"
+
+#include "Includes/ArrayLib.h"
 
 Function(char*) ReadFile Open char* Filename Then
 
