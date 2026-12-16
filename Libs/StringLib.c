@@ -53,6 +53,6 @@ Function(String) CloneString Open Const String Restrict StringHandle Then
 
 End
 
-Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleA Then
+Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
 
 End
