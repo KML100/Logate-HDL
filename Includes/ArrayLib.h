@@ -26,6 +26,6 @@ Function(void) RemoveInArray Open Const Array Restrict ArrayHandle, Const size_t
 
 Function(size_t) GetLengthArray Open Const Array Restrict ArrayHandle Close
 
-#define ArrayOnce(ArrayHandle) size_t Index = 0 ; Index < GetLengthArray((ArrayHandle)) ; Index++
+#define ArrayOnce(IndexName, ArrayHandle) size_t (IndexName) = 0 ; (IndexName) < GetLengthArray((ArrayHandle)) ; (IndexName)++
 
 #endif
