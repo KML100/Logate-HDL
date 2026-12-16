@@ -28,7 +28,7 @@ Static Const size_t SCALING_FACTOR = 2;
 Static Const size_t ARRAY_INSTANCE_SIZE = sizeof(ArrayInstance);
 Static Const size_t ZERO_INDEX = 0;
 
-#define GetContentPtr(ArrayInstancePtr) (void*)((char*)(ArrayInstancePtr) + ARRAY_INSTANCE_SIZE)
+#define GetContentPtr(Ptr) (void*)((char*)(Ptr) + ARRAY_INSTANCE_SIZE)
 
 Function(bool) CheckForResize Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
@@ -63,7 +63,7 @@ Function(Array) NewArray Open Const size_t ArrayInitializaionSize, Const size_t 
     NewArrayInstancePtr->CurrentSize = 0;
     NewArrayInstancePtr->AllocatedSize = ArrayInitializaionSize;
 
-    Indirection(void**, ArrayHandle, AllocationPtr)
+    Indirection(Array, ArrayHandle, AllocationPtr)
 
     Return ArrayHandle; 
 End
@@ -127,7 +127,11 @@ Function(void) RemoveInArray Open Const Array Restrict ArrayHandle, Const size_t
     Return;
 End
 
-Inline Function(void) ClearArray Open Array Restrict ArrayHandle Then
+// Function(void) ClearArray Open Const Array Restrict ArrayHandle Then
+
+// End
+
+Inline Function(void) FreeArray Open Array Restrict ArrayHandle Then
 
     FreeMemory(*ArrayHandle)
     FreeMemory(ArrayHandle)
