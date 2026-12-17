@@ -13,6 +13,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
 
 #define AllocateMemory(Name, ByteSize) void*(Name) = malloc((ByteSize)); if ((Name) == NULL){ Return NULL; };
 #define ChunkAllocateMemory(Count, ByteSize) calloc((Count), (ByteSize));
@@ -23,6 +24,6 @@
 #define MoveMemory(SourcePtr, TargetPtr, ByteCount) memmove((TargetPtr), (SourcePtr), (ByteCount));
 #define SetMemory(Destination, Value, ByteSize) memset((Destination), (Value), (ByteSize));
 
-#define Indirection(Type, Name, ToPtr) Type(Name) = malloc(sizeof(void*)); if ((Name) == NULL){ FreeMemory(ToPtr); Return NULL; }; *(Name) = (ToPtr);
+#define Indirection(Type, Name, ToPtr) Type(Name) = malloc(sizeof(intptr_t)); if ((Name) == NULL){ FreeMemory(ToPtr); Return NULL; }; *(Name) = (ToPtr);
 
 #endif
