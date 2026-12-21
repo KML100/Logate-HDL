@@ -26,6 +26,7 @@ Define void** String;
 
 Static Const size_t SCALING_FACTOR = 2;
 Static Const size_t STRING_INSTANCE_SIZE = sizeof(StringInstance);
+Static Const size_t NULL_STRING_FALL_BACK_SIZE = 48;
 
 #define GetStringContentPtr(Ptr) (void*)((char*)(Ptr) + STRING_INSTANCE_SIZE)
 
@@ -49,9 +50,8 @@ End
 Function(String) CreateString Open Const char* Restrict StringC, Const size_t NullInitializeSize Then
 
     size_t StringSizeC = NullInitializeSize;
-    If Not (StringC == NULL) Then
-        StringSizeC = GetStringSizeC(StringC);
-    End
+    If NullInitializeSize == 0 Then StringSizeC = NULL_STRING_FALL_BACK_SIZE; End
+    If Not (StringC == NULL) Then StringSizeC = GetStringSizeC(StringC); End
 
     size_t AllocationSize = StringSizeC + STRING_INSTANCE_SIZE; 
     AllocateMemory(NewAllocation, AllocationSize)
@@ -109,6 +109,8 @@ Function(String) CloneString Open Const String Restrict StringHandle Then
 
     CopyMemory(SourceStringPtr->Content, TargetStringPtr->Content, SourceStringPtr->CurrentSize)
 
+    TargetStringPtr->CurrentSize = SourceStringPtr->CurrentSize;
+
     Return NewString;
 End
 
@@ -136,7 +138,7 @@ Function(void) WriteInString Open Const String Restrict TargetString, Const Stri
 
     char* StartWritePtr = ((char*)TargetStringPtr->Content + Index);
 
-    If Not OverWrite Then
+    If OverWrite Then
 
         long long SizeLeft = TargetStringPtr->AllocatedSize - Index;
         If Not CheckForResize(TargetString, SizeLeft, SourceStringPtr->CurrentSize) Then Return; End
@@ -162,7 +164,7 @@ Function(void) AppendInString Open Const String Restrict TargetString, Const Str
         Return;
     End
 
-    StringInstance* TargetStringPtr = (StringInstance*)(*SourceString);
+    StringInstance* TargetStringPtr = (StringInstance*)(*TargetString);
     WriteInString(TargetString, SourceString, TargetStringPtr->CurrentSize, false);
 
     Return;
