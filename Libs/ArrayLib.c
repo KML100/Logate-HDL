@@ -28,7 +28,7 @@ Static Const size_t ZERO_INDEX = 0;
 
 #define GetContentPtr(Ptr) (void*)((char*)(Ptr) + ARRAY_INSTANCE_SIZE)
 
-Function(bool) CheckForResize Open Const Array Restrict ArrayHandle, Const size_t Index Then
+Static Function(bool) CheckForResize Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;

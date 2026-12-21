@@ -26,17 +26,14 @@ As StringInstance Set
 Define void** String;
 
 Static Const size_t SCALING_FACTOR = 2;
-Static Const size_t NULL_INITIALIZATION_SIZE = 10;
 Static Const size_t STRING_INSTANCE_SIZE = sizeof(StringInstance);
 
 #define GetStringContentPtr(Ptr) (void*)((char*)(Ptr) + STRING_INSTANCE_SIZE)
 
-Function(String) NewString Open Const char* Restrict StringC Then
+Function(String) CreateString Open Const char* Restrict StringC, Const size_t NullInitializeSize Then
 
-    size_t StringSizeC;
-    If StringC == NULL Then
-        StringSizeC = NULL_INITIALIZATION_SIZE;
-    Else
+    size_t StringSizeC = NullInitializeSize;
+    If Not (StringC == NULL) Then
         StringSizeC = GetStringSizeC(StringC);
     End
 
@@ -64,22 +61,54 @@ Function(void) FreeString Open String Restrict StringHandle Then
     Return;
 End
 
-// Function(char*) NewStringC Open Const String Restrict StringHandle Then
+Function(char*) NewStringC Open Const String Restrict StringHandle Then
 
-// End
+    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
+    AllocateMemory(AllocationPtr, StringInstancePtr->CurrentSize + 1)
 
-// Function(void) ClearString Open String Restrict StringHandle Then
+    char* NewStringC = (char*)(AllocationPtr);
+    CopyMemory(StringInstancePtr->Content, NewStringC, StringInstancePtr->CurrentSize)
 
-// End
+    NewStringC[StringInstancePtr->CurrentSize] = '\0';
 
-// Function(String) CloneString Open Const String Restrict StringHandle Then
+    Return NewStringC;
+End
 
-// End
+Function(void) ClearString Open String Restrict StringHandle Then
 
-// Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
+    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
+    SetMemory(StringInstancePtr->Content, 0, StringInstancePtr->CurrentSize)
 
-// End
+    StringInstancePtr->CurrentSize = 0;
 
-// Function(void) FreeString Open String Restrict StringHandle Then
+    Return;
+End
 
-// End
+Function(String) CloneString Open Const String Restrict StringHandle Then
+
+    StringInstance* SourceStringPtr = (StringInstance*)(*StringHandle);
+
+    String NewString = CreateString(NULL, SourceStringPtr->AllocatedSize);
+    StringInstance* TargetStringPtr = (StringInstance*)(*NewString);
+
+    CopyMemory(SourceStringPtr->Content, TargetStringPtr->Content, SourceStringPtr->CurrentSize)
+
+    Return NewString;
+End
+
+Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
+
+    StringInstance* StringPtrA = (StringInstance*)(*StringHandleA);
+    StringInstance* StringPtrB = (StringInstance*)(*StringHandleB);
+
+    If Not (StringPtrA->CurrentSize == StringPtrB->CurrentSize) Then Return false; End 
+    
+    char* StringContentA = StringPtrA->Content;
+    char* StringContentB = StringPtrB->Content;
+    For size_t Index = 0 To Index < StringPtrA->CurrentSize To Index++ Then
+        If StringContentA[Index] == StringContentB[Index] Then Continue End
+        Return false;
+    End
+
+    Return true;
+End
