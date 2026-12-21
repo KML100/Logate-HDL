@@ -10,8 +10,8 @@
 
 #include "Includes/SyntaxLib.h"
 #include "Includes/PrintLib.h"
-
 #include "Includes/ArrayLib.h"
+#include "Includes/StringLib.h"
 
 Function(char*) ReadFile Open char* Filename Then
 
@@ -44,18 +44,18 @@ Function(char*) ReadFile Open char* Filename Then
     Return FileBuffer;
 End
 
-Function(bool) IsValidInputCount Open int ArgumentCount Then
+Function(bool) ValidateCommandLineInput Open int ArgumentCount, char* Arguments[] Then
     If Not (ArgumentCount < 2 Or ArgumentCount > 2) Then Return true; End
 
-    Print("Wrong Argument Count!")
-    Print("Logate Compiler Input Format '<LOGATE_EXECUTABLE> <FILE_NAME>' ")
+    // for now only an argument count validation
+
+    Print("Incorrect Input Format! Example: ./<LOGATE_EXECUTABLE_PATH> <FILE_PATH> <COMPILER_FLAGS>")
 
     Return false;
 End
 
 Function(int) main Open int ArgumentCount, char* Arguments[] Then
-
-    If Not IsValidInputCount(ArgumentCount) Then Return 1; End
+    If Not ValidateCommandLineInput(ArgumentCount, Arguments) Then Return 1; End
 
     char* FileName = Arguments[1];
     char* FilePtr = ReadFile(FileName);

@@ -22,7 +22,7 @@
 
 #define CopyMemory(SourcePtr, TargetPtr, ByteCount) memcpy((TargetPtr), (SourcePtr), (ByteCount));
 #define MoveMemory(SourcePtr, TargetPtr, ByteCount) memmove((TargetPtr), (SourcePtr), (ByteCount));
-#define SetMemory(Destination, Value, ByteSize) memset((Destination), (Value), (ByteSize));
+#define SetMemory(Destination, Value, ByteCount) memset((Destination), (Value), (ByteCount));
 
 #define Indirection(Type, Name, ToPtr) Type(Name) = malloc(sizeof(intptr_t)); if ((Name) == NULL){ FreeMemory(ToPtr); Return NULL; }; *(Name) = (ToPtr);
 

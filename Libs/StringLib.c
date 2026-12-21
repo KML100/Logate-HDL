@@ -30,7 +30,7 @@ Static Const size_t NULL_STRING_FALL_BACK_SIZE = 48;
 
 #define GetStringContentPtr(Ptr) (void*)((char*)(Ptr) + STRING_INSTANCE_SIZE)
 
-Function(bool) CheckForResize Open Const String Restrict StringHandle, Const long long SizeLeft, Const size_t SizeRequired Then
+Static Function(bool) CheckForResize Open Const String Restrict StringHandle, Const long long SizeLeft, Const size_t SizeRequired Then
     If SizeLeft > (long long)SizeRequired Then Return true; End
 
     StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
@@ -50,7 +50,7 @@ End
 Function(String) CreateString Open Const char* Restrict StringC, Const size_t NullInitializeSize Then
 
     size_t StringSizeC = NullInitializeSize;
-    If NullInitializeSize == 0 Then StringSizeC = NULL_STRING_FALL_BACK_SIZE; End
+    If NullInitializeSize <= 0 Then StringSizeC = NULL_STRING_FALL_BACK_SIZE; End
     If Not (StringC == NULL) Then StringSizeC = GetStringSizeC(StringC); End
 
     size_t AllocationSize = StringSizeC + STRING_INSTANCE_SIZE; 
@@ -140,19 +140,24 @@ Function(void) WriteInString Open Const String Restrict TargetString, Const Stri
 
     If OverWrite Then
 
-        long long SizeLeft = TargetStringPtr->AllocatedSize - Index;
-        If Not CheckForResize(TargetString, SizeLeft, SourceStringPtr->CurrentSize) Then Return; End
+        long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - Index;
+        If Not CheckForResize(TargetString, AllocatedSizeLeft, SourceStringPtr->CurrentSize) Then Return; End
 
         CopyMemory(SourceStringPtr->Content, StartWritePtr, SourceStringPtr->CurrentSize)
 
         Return;
     End
 
-    long long SizeLeft = TargetStringPtr->AllocatedSize - Index - SourceStringPtr->CurrentSize;
-    If Not CheckForResize(TargetString, SizeLeft, SourceStringPtr->CurrentSize) Then Return; End
+    long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - Index - SourceStringPtr->CurrentSize;
+    If Not CheckForResize(TargetString, AllocatedSizeLeft, SourceStringPtr->CurrentSize) Then Return; End
 
     MoveMemory(StartWritePtr, StartWritePtr + SourceStringPtr->CurrentSize, SourceStringPtr->CurrentSize - Index)
     CopyMemory(SourceStringPtr->Content, StartWritePtr, SourceStringPtr->CurrentSize)
+
+    long long CurrentSizeDelta = TargetStringPtr->CurrentSize - Index - SourceStringPtr->CurrentSize;
+    If CurrentSizeDelta > 0 Then Return; End
+
+    TargetStringPtr->CurrentSize -= CurrentSizeDelta;
 
     Return;
 End
@@ -170,22 +175,27 @@ Function(void) AppendInString Open Const String Restrict TargetString, Const Str
     Return;
 End
 
-/*
 Function(void) RemoveInString Open Const String Restrict StringHandle, Const size_t Index, Const size_t Count Then
 
-    // remember to zero memory when removing
-    // similar to WriteInString
+    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
+
+    MoveMemory((char*)StringInstancePtr->Content + Index + Count, (char*)StringInstancePtr->Content + Index, StringInstancePtr->CurrentSize - Index)
+    SetMemory((char*)StringInstancePtr->Content + StringInstancePtr->CurrentSize - Count, 0, Count)
+
+    StringInstancePtr->CurrentSize -= Count;
 
     Return;
 End
 
 Function(void) TrimInString Open Const String Restrict StringHandle, Const size_t Count, Const bool FromFront Then
 
-    // Using RemoveInString
+    If FromFront Then RemoveInString(StringHandle, 0, Count); Return; End
+
+    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
+    RemoveInString(StringHandle, StringInstancePtr->CurrentSize - Count, Count);
 
     Return;
 End
-*/
 
 Function(String) SliceString Open Const String Restrict StringHandle, Const size_t Index Then
 
