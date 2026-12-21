@@ -13,7 +13,13 @@
 #include "Includes/ArrayLib.h"
 #include "Includes/StringLib.h"
 
-Function(char*) ReadFile Open char* Filename Then
+#define OpenFile(FileName, Config) fopen((FileName), (Config))
+#define CloseFile(FilePtr) fclose((FilePtr))
+#define ReadFile(FilePtr, FileLength, ElementSize, TargetBuffer) fread((TargetBuffer), (ElementSize), (FileLength), (FilePtr))
+#define FileStreamOffset(FilePtr) ftell((FilePtr))
+#define SetFileStreamOffset(FilePtr, Origin, Offset) fseek((FilePtr), (Offset), (Origin))
+
+Function(char*) ReadWholeFile Open char* Filename Then
 
     FILE* File = fopen(Filename, "rb");
     If File == NULL Then
@@ -54,11 +60,12 @@ Function(bool) ValidateCommandLineInput Open int ArgumentCount, char* Arguments[
     Return false;
 End
 
+
 Function(int) main Open int ArgumentCount, char* Arguments[] Then
     If Not ValidateCommandLineInput(ArgumentCount, Arguments) Then Return 1; End
 
     char* FileName = Arguments[1];
-    char* FilePtr = ReadFile(FileName);
+    char* FilePtr = ReadWholeFile(FileName);
 
     Print("Starting Compilation Of ", FileName)
 

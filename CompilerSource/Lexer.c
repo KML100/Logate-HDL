@@ -13,3 +13,6 @@
 #include "Includes/ArrayLib.h"
 #include "Includes/StringLib.h"
 
+Function(Array) LexicallyAnalyze Open char* CharacterBuffer Then
+    
+End
