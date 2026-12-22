@@ -29,14 +29,14 @@ Define Enums
     TOKEN_XOR,
     TOKEN_XNOR,
 
-As TokenType Set
+As TokenEnum Set
 
 Define Struct
     Const char* Text;
-    TokenType Type;
-As KeywordEntry Set
+    TokenEnum Type;
+As TokenEntry Set
 
-Const KeywordEntry KEYWORD_LIST[] = {
+Const TokenEntry KEYWORD_LIST[] = {
     { .Text = "Module", .Type = TOKEN_MODULE },
     { .Text = "Input", .Type = TOKEN_INPUT },
     { .Text = "Output", .Type = TOKEN_OUTPUT },

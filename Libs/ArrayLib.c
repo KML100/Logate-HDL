@@ -48,7 +48,7 @@ Static Function(bool) CheckForResize Open Const Array Restrict ArrayHandle, Cons
     Return true;
 End
 
-Function(Array) NewArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize, bool Unsorted Then
+Function(Array) CreateArray Open Const size_t ArrayInitializaionSize, Const size_t ArrayIndexSize, bool Unsorted Then
 
     size_t FullAllocationSize = ARRAY_INSTANCE_SIZE + ArrayInitializaionSize;
     AllocateMemory(AllocationPtr, FullAllocationSize);
