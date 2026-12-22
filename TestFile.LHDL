@@ -1,2 +1,10 @@
-Module Bus A Bus B
-    Output AND A B
+Module AndBits8(Wire[8] A, Wire[8] B)
+    AND Result[A, B]
+    Output Result
+
+Module DoSmth(Wire[8] SomeWire)
+
+    AndBits8 Return1[SomeWire, SomeWire]
+    AndBits8 Return2[SomeWire, SomeWire]
+
+    Output Return1, Return2

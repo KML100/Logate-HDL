@@ -77,8 +77,8 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
     Print("Debug Token Array!")
 
     For ArrayOnce(Index, TokenArray) Then
-        String TokenString = *((String*)ReadInArray(TokenArray, Index));
-        char* StringC = CreateStringC(TokenString);
+        Token* IndexToken = (Token*)ReadInArray(TokenArray, Index);
+        char* StringC = CreateStringC(IndexToken->TokenString);
 
         Print(StringC)
         FreeMemory(StringC)

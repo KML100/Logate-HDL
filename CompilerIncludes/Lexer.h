@@ -13,6 +13,12 @@
 
 #include "../Includes/SyntaxLib.h"
 #include "../Includes/ArrayLib.h"
+#include "../CompilerData/TokenData.h"
+
+Define Struct
+    String TokenString;
+    TOKEN_ENUM TokenEnum;
+As Token Set
 
 Function(Array) LexicallyAnalyze Open char* BufferPtr Close
 

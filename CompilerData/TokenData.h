@@ -29,7 +29,8 @@ Define Enums
     TOKEN_XOR,
     TOKEN_XNOR,
 
-    UNDEFINED_TOKEN,
+    DESCRIPTOR,
+    SINGLE,
 
 As TOKEN_ENUM Set
 
@@ -41,11 +42,8 @@ As TokenListEntry Set
 
 Static Const TokenListEntry TOKEN_LIST[] = {
     { .Text = "Module", .Length = strlen("Module"), .Type = TOKEN_MODULE },
-    { .Text = "Input", .Length = strlen("Input"), .Type = TOKEN_INPUT },
-    { .Text = "Output", .Length = strlen("Output"), .Type = TOKEN_OUTPUT },
-    
+    { .Text = "Return", .Length = strlen("Output"), .Type = TOKEN_OUTPUT },
     { .Text = "Wire", .Length = strlen("Wire"), .Type = TOKEN_WIRE },
-    { .Text = "Bus", .Length = strlen("Bus"), .Type = TOKEN_BUS },
 
     { .Text = "NOT", .Length = strlen("NOT"), .Type = TOKEN_NOT },
     { .Text = "OR", .Length = strlen("OR"), .Type = TOKEN_OR },
@@ -56,18 +54,25 @@ Static Const TokenListEntry TOKEN_LIST[] = {
     { .Text = "XNOR", .Length = strlen("XNOR"), .Type = TOKEN_XNOR },
 };
 
-Static Const TokenListEntry UNDEFINED_TOKEN_ENTRY =  { .Text = "UNDEFINED_TOKEN", .Length = strlen("UNDEFINED_TOKEN"), .Type = UNDEFINED_TOKEN };
+Static Const TokenListEntry DESCRIPTOR_ENTRY =  { .Text = "UNDEFINED_TOKEN", .Length = strlen("UNDEFINED_TOKEN"), .Type = DESCRIPTOR };
 Static Const size_t TOKEN_COUNT = sizeof(TOKEN_LIST) / sizeof(TOKEN_LIST[0]);
 
 Define Enums
     INVALID,
     NUMBER,
     LETTER,
-As TOKEN_CLASSIFICATION_ENUM Set
+    COMMA,
+    OPEN_PARENTHESIS,
+    CLOSE_PARENTHESIS,
+    OPEN_BRACKET,
+    CLOSE_BRACKET,
+As CHARACTER_CLASS Set
 
-Static Const uint8_t CHARACTER_CLASSIFICATION[256] = {
+Static Const uint8_t CHARACTER_CLASS_TABLE[256] = {
     ['\0'] = INVALID, ['\t'] = INVALID, ['\n'] = INVALID, ['\v'] = INVALID, ['\r'] = INVALID, [' '] = INVALID,
 
+    ['('] = OPEN_PARENTHESIS, [')'] = CLOSE_PARENTHESIS, ['['] = OPEN_BRACKET, [']'] = CLOSE_BRACKET, [','] = COMMA,
+ 
     ['0'] = NUMBER, ['1'] = NUMBER, ['2'] = NUMBER, ['3'] = NUMBER, ['4'] = NUMBER, ['5'] = NUMBER, ['6'] = NUMBER, ['7'] = NUMBER, ['8'] = NUMBER, ['9'] = NUMBER,
     
     ['a'] = LETTER, ['b'] = LETTER, ['c'] = LETTER, ['d'] = LETTER, ['e'] = LETTER, ['f'] = LETTER, ['g'] = LETTER, ['h'] = LETTER, ['j'] = LETTER, ['i'] = LETTER, ['k'] = LETTER,

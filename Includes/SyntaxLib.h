@@ -21,14 +21,17 @@
 #define Open (
 
 #define While while (
+#define For for (
 #define Repeat do {
 #define Until } while (!(
-
-#define For for (
 
 #define If if (
 #define Elif } else if (
 #define Else } else {
+#define Switch switch(
+#define Case(Condition) case (Condition):
+#define Default default:
+#define Jump goto
 
 #define Not !
 #define And &&
@@ -53,6 +56,7 @@
 #define Inline inline
 #define Restrict restrict
 #define Continue continue;
+#define Break break;
 
 #define Struct struct{
 #define Union union{
