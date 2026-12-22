@@ -23,7 +23,7 @@ Static Function(TokenListEntry) GetToken Open Const char* Restrict TokenStart, C
         If Not (Token.Length == TokenLength) Then Continue End
 
         int FoundToken = CompareMemory(TokenStart, Token.Text, Token.Length)
-        If FoundToken == 0 Then Continue End
+        If Not (FoundToken == 0) Then Continue End
 
         Return Token;
     End
@@ -51,9 +51,6 @@ Function(Array) LexicallyAnalyze Open char* BufferPtr Then
 
         If Not (GotToken.Type == UNDEFINED_TOKEN) Then
 
-            char* TokenText = (char*)(GotToken.Text);
-            Print("KeyWord: ", TokenText)
-
             String TokenString = CreateString(GotToken.Text, 0);
             AppendInArray(TokenArray, &TokenString);
 
@@ -62,8 +59,6 @@ Function(Array) LexicallyAnalyze Open char* BufferPtr Then
 
         char SavedCharacter = *(TokenStart + TokenLength);
         *(TokenStart + TokenLength) = '\0';
-
-        Print("Undefined Token: ", TokenStart)
 
         String TokenString = CreateString(TokenStart, 0);
         AppendInArray(TokenArray, &TokenString);

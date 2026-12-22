@@ -1,3 +1,2 @@
-Module Bus FirstBus Bus SecondBus
-    Result AND FirstBus SecondBus
-    Output Result
+Module Bus A Bus B
+    Output AND A B
