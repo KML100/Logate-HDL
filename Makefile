@@ -34,6 +34,6 @@ clean:
 build: clean all
 
 run: $(TARGET)
-	./$(TARGET).exe
+	./$(TARGET).exe TestFile.LHDL
 
 both: build run

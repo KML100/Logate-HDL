@@ -8,8 +8,6 @@
 //--// CODE //--
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#include <string.h>
-
 #include "../Includes/SyntaxLib.h"
 #include "../Includes/MemoryLib.h"
 #include "../Includes/PrintLib.h"
@@ -77,7 +75,7 @@ Function(void) FreeString Open String Restrict StringHandle Then
     Return;
 End
 
-Function(char*) NewStringC Open Const String Restrict StringHandle Then
+Function(char*) CreateStringC Open Const String Restrict StringHandle Then
 
     StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
     AllocateMemory(AllocationPtr, StringInstancePtr->CurrentSize + 1)

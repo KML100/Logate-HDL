@@ -10,8 +10,11 @@
 
 #include "Includes/SyntaxLib.h"
 #include "Includes/PrintLib.h"
+#include "Includes/MemoryLib.h"
 #include "Includes/ArrayLib.h"
 #include "Includes/StringLib.h"
+
+#include "CompilerIncludes/Lexer.h"
 
 #define OpenFile(FileName, Config) fopen((FileName), (Config))
 #define CloseFile(FilePtr) fclose((FilePtr))
@@ -67,7 +70,21 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
     char* FileName = Arguments[1];
     char* FilePtr = ReadWholeFile(FileName);
 
-    Print("Starting Compilation Of ", FileName)
+    Print("Compiling: ", FileName, "!")
+
+    Array TokenArray = LexicallyAnalyze(FilePtr);
+
+    Print("Debug Token Array!")
+
+    For ArrayOnce(Index, TokenArray) Then
+        String TokenString = ReadInArray(TokenArray, Index);
+        char* StringC = CreateStringC(TokenString);
+
+        Print(StringC)
+        FreeMemory(StringC)
+    End
+
+    Print("Finished Compilation!")
 
     Return 0; 
 End

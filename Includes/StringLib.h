@@ -18,7 +18,7 @@ Define void** String;
 Function(String) CreateString Open Const char* Restrict StringC, Const size_t NullInitializeSize Close
 Function(void) FreeString Open String Restrict StringHandle Close
 
-Function(char*) NewStringC Open Const String Restrict StringHandle Close
+Function(char*) CreateStringC Open Const String Restrict StringHandle Close
 Function(void) ClearString Open String Restrict StringHandle Close
 Function(String) CloneString Open Const String Restrict StringHandle Close
 Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Close
