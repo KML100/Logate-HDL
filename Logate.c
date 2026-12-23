@@ -14,7 +14,7 @@
 #include "Includes/ArrayLib.h"
 #include "Includes/StringLib.h"
 
-#include "CompilerIncludes/Lexer.h"
+#include "CompilerIncludes/LexicalAnalyzer.h"
 
 #define OpenFile(FileName, Config) fopen((FileName), (Config))
 #define CloseFile(FilePtr) fclose((FilePtr))
