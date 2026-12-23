@@ -103,3 +103,10 @@ Function(Array) LexicallyAnalyze Open char* BufferPtr Then
 
     Return TokenArray;
 End
+
+Function(void) FreeTokenArray Open Array TokenArray Then
+    For ArrayOnce(Index, TokenArray) Then
+        Token* IndexToken = (Token*)ReadInArray(TokenArray, Index);
+        FreeString(IndexToken->TokenString);
+    End
+End

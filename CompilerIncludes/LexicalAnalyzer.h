@@ -21,5 +21,6 @@ Define Struct
 As Token Set
 
 Function(Array) LexicallyAnalyze Open char* BufferPtr Close
+Function(void) FreeTokenArray Open Array TokenArray Close
 
 #endif

@@ -16,6 +16,8 @@
 #include <stdint.h>
 
 #define AllocateMemory(Name, ByteSize) void*(Name) = malloc((ByteSize)); if ((Name) == NULL){ Return NULL; };
+#define UnsafeAllocateMemory(ByteSize) malloc((ByteSize));
+
 #define ChunkAllocateMemory(Count, ByteSize) calloc((Count), (ByteSize));
 #define ReallocateMemory(MemoryPtr, ByteSize) realloc((MemoryPtr), (ByteSize)); 
 #define FreeMemory(MemoryPtr) if (MemoryPtr != NULL) {free((MemoryPtr)); (MemoryPtr) = NULL;}
