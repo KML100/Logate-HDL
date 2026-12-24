@@ -15,11 +15,9 @@
 
 Define Enums
     TOKEN_MODULE,
-    TOKEN_INPUT,
-    TOKEN_OUTPUT,
+    TOKEN_END,
+    TOKEN_RETURN,
     TOKEN_WIRE,
-    TOKEN_GATE,
-    TOKEN_BUS,
 
     TOKEN_NOT,
     TOKEN_OR,
@@ -42,7 +40,8 @@ As TokenListEntry Set
 
 Static Const TokenListEntry TOKEN_LIST[] = {
     { .Text = "Module", .Length = strlen("Module"), .Type = TOKEN_MODULE },
-    { .Text = "Return", .Length = strlen("Output"), .Type = TOKEN_OUTPUT },
+    { .Text = "End", .Length = strlen("End"), .Type = TOKEN_END },
+    { .Text = "Return", .Length = strlen("Return"), .Type = TOKEN_RETURN },
     { .Text = "Wire", .Length = strlen("Wire"), .Type = TOKEN_WIRE },
 
     { .Text = "NOT", .Length = strlen("NOT"), .Type = TOKEN_NOT },

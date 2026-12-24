@@ -34,7 +34,7 @@ Static Function(bool) CheckForResize Open Const String Restrict StringHandle, Co
 
     StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
 
-    size_t NewStringSize = StringInstancePtr->AllocatedSize * SCALING_FACTOR;
+    size_t NewStringSize = StringInstancePtr->AllocatedSize * SCALING_FACTOR + SizeRequired;
     StringInstancePtr = (StringInstance*)ReallocateMemory(StringInstancePtr, NewStringSize + STRING_INSTANCE_SIZE)
     If StringInstancePtr == NULL Then Return false; End
 
@@ -126,6 +126,8 @@ Function(void) WriteInString Open Const String Restrict TargetString, Const Stri
         long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - Index;
         If Not CheckForResize(TargetString, AllocatedSizeLeft, SourceStringPtr->CurrentSize) Then Return; End
 
+        TargetStringPtr = (StringInstance*)(*TargetString);
+
         CopyMemory(SourceStringPtr->Content, StartWritePtr, SourceStringPtr->CurrentSize)
 
         Return;
@@ -134,13 +136,16 @@ Function(void) WriteInString Open Const String Restrict TargetString, Const Stri
     long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - Index - SourceStringPtr->CurrentSize;
     If Not CheckForResize(TargetString, AllocatedSizeLeft, SourceStringPtr->CurrentSize) Then Return; End
 
-    MoveMemory(StartWritePtr, StartWritePtr + SourceStringPtr->CurrentSize, SourceStringPtr->CurrentSize - Index)
+    TargetStringPtr = (StringInstance*)(*TargetString);
+    SourceStringPtr = (StringInstance*)(*SourceString);
+    StartWritePtr = ((char*)TargetStringPtr->Content + Index);
+
+    MoveMemory(StartWritePtr, StartWritePtr + SourceStringPtr->CurrentSize, TargetStringPtr->CurrentSize - Index)
     CopyMemory(SourceStringPtr->Content, StartWritePtr, SourceStringPtr->CurrentSize)
 
-    long long CurrentSizeDelta = TargetStringPtr->CurrentSize - Index - SourceStringPtr->CurrentSize;
-    If CurrentSizeDelta > 0 Then Return; End
-
-    TargetStringPtr->CurrentSize -= CurrentSizeDelta;
+    If Index + SourceStringPtr->CurrentSize > TargetStringPtr->CurrentSize Then
+        TargetStringPtr->CurrentSize = Index + SourceStringPtr->CurrentSize;
+    End
 
     Return;
 End
@@ -162,12 +167,16 @@ Function(void) AppendInStringAsStringC Open Const String Restrict TargetString, 
 
     StringInstance* TargetStringPtr = (StringInstance*)(*TargetString);
 
-    long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - TargetStringPtr->CurrentSize - GetStringSizeC(StringC);
-    If Not CheckForResize(TargetString, AllocatedSizeLeft, GetStringSizeC(StringC)) Then Return; End
+    long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - TargetStringPtr->CurrentSize;
+    If Not CheckForResize(TargetString, AllocatedSizeLeft, Count) Then Return; End
+
+    TargetStringPtr = (StringInstance*)(*TargetString);
 
     char* TargetPtr = (char*)(TargetStringPtr->Content) + TargetStringPtr->CurrentSize;
 
-    CopyMemory(StringC, TargetPtr, GetStringSizeC(StringC))
+    CopyMemory(StringC, TargetPtr, Count)
+
+    TargetStringPtr->CurrentSize += Count;
 
     Return;
 End

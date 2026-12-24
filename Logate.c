@@ -31,22 +31,12 @@ End
 Function(int) main Open int ArgumentCount, char* Arguments[] Then
     If Not ValidateCommandLineInput(ArgumentCount, Arguments) Then Return 1; End
 
-    Print("Compiling From ", Arguments[1], "!")
+    Print("Compiling From ", Arguments[1])
 
     String MainString = PreprocessFromFile(Arguments[1]);
-    char* StringC = CreateStringC(MainString);
+    char* MainStringC = CreateStringC(MainString);
 
-    Print(StringC)
-
-    FreeMemory(StringC)
-
-    /*
-    
-    char* FilePtr = LoadFileToBuffer(Arguments[1]);
-
-    Print(FilePtr)
-
-    Array TokenArray = LexicallyAnalyze(FilePtr);
+    Array TokenArray = LexicallyAnalyze(MainStringC);
 
     Print("Debug Token Array!")
     For ArrayOnce(Index, TokenArray) Then
@@ -57,7 +47,7 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
         FreeMemory(StringC)
     End
 
-    FreeMemory(FilePtr)
+    FreeMemory(MainStringC)
 
     // Syntax Analyzis / AST Generation
     
@@ -69,8 +59,6 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
 
 
     // Blueprint Generation
-
-    */
 
     Print("Compiled!")
 

@@ -1,8 +1,9 @@
-Import SomeLib.LHDL
+Connect SomeLib.LHDL
 
 Module AndBits8(Wire[8] A, Wire[8] B)
     AND Result[A, B]
     Output Result
+End
 
 Module DoSmth(Wire[8] SomeWire)
 
@@ -10,3 +11,4 @@ Module DoSmth(Wire[8] SomeWire)
     AndBits8 Return2[SomeWire, SomeWire]
 
     Output Return1, Return2
+End

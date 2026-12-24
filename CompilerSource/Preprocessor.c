@@ -25,6 +25,8 @@ Const char FILE_CHAIN_KEYWORD[] = "Connect";
 
 Static Function(char*) LoadFileToBuffer Open char* FilePath Then
 
+    Print("Opening ", FilePath)
+
     FILE* FilePtr = OpenFile(FilePath, "rb")
     If FilePtr == NULL Then 
         Print("Error: Could not open File ", FilePath) 
@@ -94,8 +96,8 @@ Static Function(void) PerformPreprocessing Open char* FilePath, String MainStrin
     End
 
     Array FoundIndexes = FindSubStrings(FileString, FileChainKeyword);
-    
     For ArrayOnce(ArrayIndex, FoundIndexes) Then
+
         size_t FoundIndex = *(size_t*)(ReadInArray(FoundIndexes, ArrayIndex));
         char* ContentPtr = StringContentAt(FileString, FoundIndex);
         String PathString = GetChildFilePath(ContentPtr + GetStringSize(FileChainKeyword));
@@ -113,7 +115,8 @@ Static Function(void) PerformPreprocessing Open char* FilePath, String MainStrin
         FreeMemory(IndexFiledPath)
     End
 
-    AppendInString(MainString, FileString, true);
+    Print("Appended To Main ", FilePath)
+    AppendInString(MainString, FileString, false);
 
     FreeString(FileChainKeyword);
     FreeString(FileChainBlank);
