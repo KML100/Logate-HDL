@@ -21,7 +21,7 @@ As PATH_CHARACTER_CLASS Set
 Static Const uint8_t PATH_CHARACTER_CLASS_TABLE[256] = {
     ['\t'] = INVALID, ['\v'] = INVALID, ['\r'] = INVALID, [' '] = INVALID,
 
-    ['.'] = VALID, ['/'] = INVALID,
+    ['.'] = VALID, ['/'] = VALID,
 
     ['0'] = VALID, ['1'] = VALID, ['2'] = VALID, ['3'] = VALID, ['4'] = VALID, ['5'] = VALID, ['6'] = VALID, ['7'] = VALID, ['8'] = VALID, ['9'] = VALID,
     

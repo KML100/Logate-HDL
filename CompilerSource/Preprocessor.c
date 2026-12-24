@@ -115,7 +115,6 @@ Static Function(void) PerformPreprocessing Open char* FilePath, String MainStrin
         FreeMemory(IndexFiledPath)
     End
 
-    Print("Appended To Main ", FilePath)
     AppendInString(MainString, FileString, false);
 
     FreeString(FileChainKeyword);
