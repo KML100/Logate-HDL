@@ -13,6 +13,7 @@
 
 #include "../Includes/SyntaxLib.h"
 #include "../Includes/ArrayLib.h"
+
 #include "../CompilerData/TokenData.h"
 
 Define Struct

@@ -11,6 +11,7 @@
 #include "../Includes/SyntaxLib.h"
 #include "../Includes/MemoryLib.h"
 #include "../Includes/PrintLib.h"
+#include "../Includes/ArrayLib.h"
 
 #define GetStringSizeC(StringPtr) strlen((StringPtr))
 
@@ -69,12 +70,6 @@ Function(String) CreateString Open Const char* Restrict StringC, Const size_t Nu
     Return StringHandle;
 End
 
-Function(void) FreeString Open String Restrict StringHandle Then
-    FreeMemory(*StringHandle)
-    FreeMemory(StringHandle)
-    Return;
-End
-
 Function(char*) CreateStringC Open Const String Restrict StringHandle Then
 
     StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
@@ -88,13 +83,9 @@ Function(char*) CreateStringC Open Const String Restrict StringHandle Then
     Return NewStringC;
 End
 
-Function(void) ClearString Open String Restrict StringHandle Then
-
-    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
-    SetMemory(StringInstancePtr->Content, 0, StringInstancePtr->CurrentSize)
-
-    StringInstancePtr->CurrentSize = 0;
-
+Function(void) FreeString Open String Restrict StringHandle Then
+    FreeMemory(*StringHandle)
+    FreeMemory(StringHandle)
     Return;
 End
 
@@ -112,22 +103,16 @@ Function(String) CloneString Open Const String Restrict StringHandle Then
     Return NewString;
 End
 
-Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
+Function(void) ClearString Open String Restrict StringHandle Then
 
-    StringInstance* StringPtrA = (StringInstance*)(*StringHandleA);
-    StringInstance* StringPtrB = (StringInstance*)(*StringHandleB);
+    StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
+    SetMemory(StringInstancePtr->Content, 0, StringInstancePtr->CurrentSize)
 
-    If Not (StringPtrA->CurrentSize == StringPtrB->CurrentSize) Then Return false; End 
-    
-    char* StringContentA = StringPtrA->Content;
-    char* StringContentB = StringPtrB->Content;
-    For size_t Index = 0 To Index < StringPtrA->CurrentSize To Index++ Then
-        If StringContentA[Index] == StringContentB[Index] Then Continue End
-        Return false;
-    End
+    StringInstancePtr->CurrentSize = 0;
 
-    Return true;
+    Return;
 End
+
 
 Function(void) WriteInString Open Const String Restrict TargetString, Const String Restrict SourceString, Const size_t Index, Const bool OverWrite Then
 
@@ -173,6 +158,20 @@ Function(void) AppendInString Open Const String Restrict TargetString, Const Str
     Return;
 End
 
+Function(void) AppendInStringAsStringC Open Const String Restrict TargetString, Const char* Restrict StringC, Const size_t Count Then
+
+    StringInstance* TargetStringPtr = (StringInstance*)(*TargetString);
+
+    long long AllocatedSizeLeft = TargetStringPtr->AllocatedSize - TargetStringPtr->CurrentSize - GetStringSizeC(StringC);
+    If Not CheckForResize(TargetString, AllocatedSizeLeft, GetStringSizeC(StringC)) Then Return; End
+
+    char* TargetPtr = (char*)(TargetStringPtr->Content) + TargetStringPtr->CurrentSize;
+
+    CopyMemory(StringC, TargetPtr, GetStringSizeC(StringC))
+
+    Return;
+End
+
 Function(void) RemoveInString Open Const String Restrict StringHandle, Const size_t Index, Const size_t Count Then
 
     StringInstance* StringInstancePtr = (StringInstance*)(*StringHandle);
@@ -209,3 +208,58 @@ Function(String) SliceString Open Const String Restrict StringHandle, Const size
 
     Return RightStringSlice;
 End
+
+Function(bool) StringEquals Open Const String StringHandleA, Const String StringHandleB Then
+
+    StringInstance* StringPtrA = (StringInstance*)(*StringHandleA);
+    StringInstance* StringPtrB = (StringInstance*)(*StringHandleB);
+
+    If Not (StringPtrA->CurrentSize == StringPtrB->CurrentSize) Then Return false; End 
+    
+    char* StringContentA = StringPtrA->Content;
+    char* StringContentB = StringPtrB->Content;
+    For size_t Index = 0 To Index < StringPtrA->CurrentSize To Index++ Then
+        If StringContentA[Index] == StringContentB[Index] Then Continue End
+        Return false;
+    End
+
+    Return true;
+End
+
+Function(Array) FindSubStrings Open Const String SourceString, Const String SubString Then
+
+    Array FoundIndexes = CreateArray(64 * sizeof(size_t), sizeof(size_t), true);
+
+    StringInstance* SourcePtr = (StringInstance*)(*SourceString);
+    StringInstance* SubPtr = (StringInstance*)(*SubString);
+
+    size_t SourceSize = SourcePtr->CurrentSize;
+    size_t SubSize = SubPtr->CurrentSize;
+
+    If SubSize == 0 Or SubSize > SourceSize Then Return FoundIndexes; End
+
+    char* SourceContent = SourcePtr->Content;
+    char* SubContent = SubPtr->Content;
+
+    size_t MaxStart = SourceSize - SubSize;
+
+    For size_t Index = 0 To Index <= MaxStart To Index++ Then
+
+        int Hit = CompareMemory(SourceContent + Index, SubContent, SubSize)
+        If Not (Hit == 0) Then Continue End
+
+        size_t FoundIndex = Index;
+        AppendInArray(FoundIndexes, &FoundIndex);
+    End
+
+    Return FoundIndexes;
+End
+
+Function(char*) StringContentAt Open Const String StringHandle, Const size_t Index Then
+    Return (((StringInstance*)(*StringHandle))->Content) + Index;
+End
+
+Function(size_t) GetStringSize Open Const String StringHandle Then
+    Return ((StringInstance*)(*StringHandle))->CurrentSize;
+End
+

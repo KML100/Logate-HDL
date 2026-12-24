@@ -14,8 +14,9 @@
 #include "Includes/ArrayLib.h"
 #include "Includes/StringLib.h"
 
+#include "CompilerIncludes/Preprocessor.h"
 #include "CompilerIncludes/LexicalAnalyzer.h"
-#include "CompilerIncludes/FileHandler.h"
+
 
 Function(bool) ValidateCommandLineInput Open int ArgumentCount, char* Arguments[] Then
     If Not (ArgumentCount < 2 Or ArgumentCount > 2) Then Return true; End
@@ -30,8 +31,17 @@ End
 Function(int) main Open int ArgumentCount, char* Arguments[] Then
     If Not ValidateCommandLineInput(ArgumentCount, Arguments) Then Return 1; End
 
-    Print("Compiling ", Arguments[1], "!")
+    Print("Compiling From ", Arguments[1], "!")
 
+    String MainString = PreprocessFromFile(Arguments[1]);
+    char* StringC = CreateStringC(MainString);
+
+    Print(StringC)
+
+    FreeMemory(StringC)
+
+    /*
+    
     char* FilePtr = LoadFileToBuffer(Arguments[1]);
 
     Print(FilePtr)
@@ -60,7 +70,9 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
 
     // Blueprint Generation
 
-    Print("Finished Compilation Of ", Arguments[1], "!")
+    */
+
+    Print("Compiled!")
 
     Return 0; 
 End

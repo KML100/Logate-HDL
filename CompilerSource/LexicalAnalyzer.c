@@ -15,6 +15,7 @@
 #include "../Includes/StringLib.h"
 
 #include "../CompilerData/TokenData.h"
+#include "../CompilerData/CharacterData.h"
 
 Define Struct
     String TokenString;

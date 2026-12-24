@@ -1,3 +1,5 @@
+Import SomeLib.LHDL
+
 Module AndBits8(Wire[8] A, Wire[8] B)
     AND Result[A, B]
     Output Result

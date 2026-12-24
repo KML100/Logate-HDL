@@ -1,0 +1,3 @@
+Module OrBits8(Wire[8] A, Wire[8] B)
+    OR Result[A, B]
+    Output Result
