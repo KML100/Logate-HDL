@@ -12,6 +12,7 @@
 #define PREPROCESSOR_H
 
 #include "../Includes/SyntaxLib.h"
+#include "../Includes/StringLib.h"
 
 Function(String) PreprocessFromFile Open char* FilePath Close
 

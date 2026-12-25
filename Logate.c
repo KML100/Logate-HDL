@@ -16,7 +16,7 @@
 
 #include "CompilerIncludes/Preprocessor.h"
 #include "CompilerIncludes/LexicalAnalyzer.h"
-
+#include "CompilerIncludes/SyntaxAnalyzer.h"
 
 Function(bool) ValidateCommandLineInput Open int ArgumentCount, char* Arguments[] Then
     If Not (ArgumentCount < 2 Or ArgumentCount > 2) Then Return true; End
@@ -55,14 +55,19 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
 
     // Syntax Analyzis / AST Generation
     
-
+    Array AST = SyntacticallyAnalyze(TokenArray);
 
     FreeTokenArray(TokenArray);
 
     // Netlist Generation
 
+    
+    
+    FreeAST(AST);
 
     // Blueprint Generation
+
+
 
     Print("Compiled!")
 

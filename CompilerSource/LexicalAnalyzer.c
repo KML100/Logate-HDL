@@ -17,11 +17,6 @@
 #include "../CompilerData/TokenData.h"
 #include "../CompilerData/CharacterData.h"
 
-Define Struct
-    String TokenString;
-    TOKEN_ENUM TokenEnum;
-As Token Set
-
 Static Function(TokenListEntry) GetToken Open Const char* Restrict TokenStart, Const size_t TokenLength Then
     For size_t Index = 0 To Index < TOKEN_COUNT To Index++ Then
         TokenListEntry Token = TOKEN_LIST[Index];

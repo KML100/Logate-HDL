@@ -12,6 +12,7 @@
 #define TOKEN_DATA_H
 
 #include "../Includes/SyntaxLib.h"
+#include "../Includes/StringLib.h"
 
 Define Enums
     TOKEN_MODULE,
@@ -55,5 +56,10 @@ Static Const TokenListEntry TOKEN_LIST[] = {
 
 Static Const TokenListEntry DESCRIPTOR_ENTRY =  { .Text = "UNDEFINED_TOKEN", .Length = strlen("UNDEFINED_TOKEN"), .Type = DESCRIPTOR };
 Static Const size_t TOKEN_COUNT = sizeof(TOKEN_LIST) / sizeof(TOKEN_LIST[0]);
+
+Define Struct
+    String TokenString;
+    TOKEN_ENUM TokenEnum;
+As Token Set
 
 #endif

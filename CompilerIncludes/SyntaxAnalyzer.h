@@ -12,7 +12,9 @@
 #define SYNTAX_ANALYZER_C
 
 #include "../Includes/SyntaxLib.h"
+#include "../Includes/ArrayLib.h"
 
-
+Function(Array) SyntacticallyAnalyze Open Const Array Restrict TokenArray Close
+Function(void) FreeAST Open Const Array Restrict AST Close
 
 #endif
