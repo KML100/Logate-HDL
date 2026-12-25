@@ -38,6 +38,8 @@ Static Const uint8_t CHARACTER_CLASS_TABLE[256] = {
     ['A'] = LETTER, ['B'] = LETTER, ['C'] = LETTER, ['D'] = LETTER, ['E'] = LETTER, ['F'] = LETTER, ['G'] = LETTER, ['H'] = LETTER, ['J'] = LETTER, ['I'] = LETTER, ['K'] = LETTER,
     ['L'] = LETTER, ['M'] = LETTER, ['N'] = LETTER, ['O'] = LETTER, ['U'] = LETTER, ['P'] = LETTER, ['Q'] = LETTER, ['R'] = LETTER, ['S'] = LETTER, ['T'] = LETTER, 
     ['X'] = LETTER, ['Y'] = LETTER, ['Z'] = LETTER, ['V'] = LETTER, ['W'] = LETTER,
+
+    ['_'] = LETTER,
 };
 
 #endif

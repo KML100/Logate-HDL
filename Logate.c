@@ -33,8 +33,12 @@ Function(int) main Open int ArgumentCount, char* Arguments[] Then
 
     Print("Compiling From ", Arguments[1])
 
+    // Preprocessing / Dependency Resolving
+
     String MainString = PreprocessFromFile(Arguments[1]);
     char* MainStringC = CreateStringC(MainString);
+
+    // Lexical Analyzis
 
     Array TokenArray = LexicallyAnalyze(MainStringC);
 
