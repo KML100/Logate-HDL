@@ -19,7 +19,7 @@ Function(Array) CreateArray Open Const size_t ArrayInitializaionSize, Const size
 Function(void) ClearArray Open Const Array Restrict ArrayHandle Close
 Function(void) FreeArray Open Array Restrict ArrayHandle Close
 
-Function(void*) ReadInArray Open Const Array Restrict ArrayHandle, Const size_t Index Close
+Function(const void const*) ReadInArray Open Const Array Restrict ArrayHandle, Const size_t Index Close
 Function(void) WriteInArray Open Const Array Restrict ArrayHandle, Const size_t Index, Const void* Value Close
 Function(void) AppendInArray Open Const Array Restrict ArrayHandle, Const void* Value Close
 Function(void) RemoveInArray Open Const Array Restrict ArrayHandle, Const size_t Index Close

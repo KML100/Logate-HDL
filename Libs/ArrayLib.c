@@ -80,15 +80,15 @@ Function(void) FreeArray Open Array Restrict ArrayHandle Then
     Return;
 End
 
-Function(void*) ReadInArray Open Const Array Restrict ArrayHandle, Const size_t Index Then
+Function(const void const*) ReadInArray Open Const Array Restrict ArrayHandle, Const size_t Index Then
 
     ArrayInstance* ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
     size_t IndexOffset = Index * ArrayInstancePtr->IndexSize;
-    If IndexOffset >= ArrayInstancePtr->CurrentSize Then Return (void*)(&ZERO_INDEX); End
+    If IndexOffset >= ArrayInstancePtr->CurrentSize Then Return (const void const*)(&ZERO_INDEX); End
 
     ArrayInstancePtr = (ArrayInstance*)(*ArrayHandle);
 
-    Return (void*)((char*)(ArrayInstancePtr->Content) + IndexOffset);
+    Return (const void const*)((char*)(ArrayInstancePtr->Content) + IndexOffset);
 End
 
 Function(void) WriteInArray Open Const Array Restrict ArrayHandle, Const size_t Index, Const void* Value Then
