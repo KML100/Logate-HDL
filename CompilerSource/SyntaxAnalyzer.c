@@ -18,13 +18,9 @@
 #include "../CompilerData/SyntaxData.h"
 
 
-
-
 // WAITING FOR HASHMAP IMPLEMENTATION.
 
-
-
-
+// use hashmaps in the generic AST node struct to get key-value pairs, string to child node ptr, thus making a generic struct that can be adapted for nearly all use cases.
 
 
 Static Function(AstNode*) NewNode Open Const Array Restrict AST, AstNode** restrict LastNodeHandle Then
