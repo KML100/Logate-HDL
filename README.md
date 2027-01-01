@@ -1,3 +1,5 @@
+*PROJECT WORK IN PROGRESS*
+
 # [Logate-HDL] Custom HDL to Scrap Mechanic Logic Gates
 
 A custom Hardware Description Language (HDL) and compiler written in **C** that synthesizes high-level digital logic into a gate-level netlist and exports it as an **Scrap Mechanic blueprint JSON** file.
